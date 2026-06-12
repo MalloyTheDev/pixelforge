@@ -1,0 +1,2 @@
+# JSON Schemas land here in M1.5: sprite_spec.json, anim_spec.json, edit_spec.json
+# Each carries spec_version "0.1". See docs/roadmap/M0-M1-checklist.md (M1.5).

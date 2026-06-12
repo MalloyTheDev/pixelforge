@@ -1,0 +1,3 @@
+# M0: raw, UNEDITED Aseprite CLI exports go here (slime_idle.png/.json,
+# items.png/.json). These are the ground truth for DATA_CONTRACT.md and the
+# M3 round-trip test. See docs/m0/README.md.

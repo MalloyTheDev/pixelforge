@@ -1,0 +1,37 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# ---- Tooling / caches ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---- Aseprite / image working files ----
+# Keep source .aseprite files (they are design artifacts), but ignore scratch exports.
+*.tmp
+*.bak
+# Generated sheets/atlases produced by the exporter at runtime:
+/out/
+/build_assets/
+
+# NOTE: assets/m0_exports/ IS tracked on purpose — those raw exports are the
+# founding data artifacts the contract is designed against. Do not ignore them.

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pixelforge"
+version = "0.0.0"          # pre-M0 scaffold; bumps when M1 lands a real contract
+description = "A pixel-art asset compiler — specs → validated, game-ready, Aseprite-compatible packages. Model second."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PixelForge" }]
+keywords = ["pixel-art", "sprites", "aseprite", "game-assets", "asset-pipeline"]
+
+# Foundation deps only. Deliberately NO torch / no ML stack (see ARCHITECTURE_CRITIQUE.md §7, §10).
+dependencies = [
+    "numpy>=1.24",      # index arrays (uint8[H,W]) are the core representation
+    "pillow>=10.0",     # indexed PNG (mode="P") load/save for the on-disk contract
+    "pydantic>=2.6",    # typed specs (SpriteSpec/AnimSpec/EditSpec)
+    "jsonschema>=4.21", # JSON-Schema validation of the wire contract
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "mypy>=1.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/malloythedev/pixelforge"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pixelforge"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+# Tighten as the contract solidifies in M1.
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
